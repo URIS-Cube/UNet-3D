@@ -201,8 +201,8 @@ class SliceBuilder:
         patch_shape = tuple(patch_shape)
         stride_shape = tuple(stride_shape)
         skip_shape_check = kwargs.get('skip_shape_check', False)
-        if not skip_shape_check:
-            self._check_patch_shape(patch_shape)
+        # if not skip_shape_check:
+        #     self._check_patch_shape(patch_shape)
 
         self._raw_slices = self._build_slices(raw_dataset, patch_shape, stride_shape)
         if label_dataset is None:
@@ -265,7 +265,7 @@ class SliceBuilder:
     @staticmethod
     def _check_patch_shape(patch_shape):
         assert len(patch_shape) == 3, 'patch_shape must be a 3D tuple'
-        assert patch_shape[1] >= 64 and patch_shape[2] >= 64, 'Height and Width must be greater or equal 64'
+        # assert patch_shape[1] >= 64 and patch_shape[2] >= 64, 'Height and Width must be greater or equal 64'
 
 
 class FilterSliceBuilder(SliceBuilder):

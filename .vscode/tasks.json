@@ -1,0 +1,21 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "train-3dunet",
+      "type": "shell",
+      "command": "E:/Software/anaconda3/envs/unet3d/python.exe",
+      "args": [
+        "-m",
+        "pytorch3dunet.train",
+        "--config",
+        "demo/configs/train_demo.yml"
+      ],
+      "group": "build",
+      "presentation": {
+        "reveal": "always"
+      },
+      "problemMatcher": []
+    }
+  ]
+}

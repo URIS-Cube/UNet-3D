@@ -20,7 +20,7 @@ def main():
         logger.warning('Using CuDNN deterministic setting. This may slow down the training!')
         random.seed(manual_seed)
         torch.manual_seed(manual_seed)
-        # see https://pytorch.org/docs/stable/notes/randomness.html
+        # see https://pytorch.org/docs/stable/notes/randomness.html 
         torch.backends.cudnn.deterministic = True
 
     # Create trainer

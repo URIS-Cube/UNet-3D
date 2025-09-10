@@ -274,3 +274,11 @@ def is_model_2d(model):
     if isinstance(model, nn.DataParallel):
         model = model.module
     return isinstance(model, UNet2D)
+
+from torch.ao.quantization import get_default_qat_qconfig, prepare_qat, convert
+
+def qat_unet3d(unet: UNet3D, backend='fbgemm'):
+    unet.train()
+    unet.qconfig = get_default_qat_qconfig(backend)
+    prepare_qat(unet, inplace=True)
+    return unet
